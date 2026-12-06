@@ -1,0 +1,54 @@
+name: MailLingo
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+options:
+  bundleIdPrefix: com.yourname
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "15.0"
+
+packages:
+  MailLingoCore:
+    path: Packages/MailLingoCore
+
+targets:
+  MailLingo:
+    type: application
+    platform: macOS
+    sources:
+      - path: MailLingo
+    settings:
+      base:
+        INFOPLIST_FILE: MailLingo/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.maillingo
+        CODE_SIGN_ENTITLEMENTS: MailLingo/MailLingo.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: MailLingo
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - package: MailLingoCore
+      - target: MailLingoExtension
+        embed: true
+
+  MailLingoExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: MailLingoExtension
+    settings:
+      base:
+        INFOPLIST_FILE: MailLingoExtension/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.maillingo.extension
+        CODE_SIGN_ENTITLEMENTS: MailLingoExtension/MailLingoExtension.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        SWIFT_VERSION: "5.9"
+    dependencies:
+      - package: MailLingoCore
+      - sdk: MailKit.framework

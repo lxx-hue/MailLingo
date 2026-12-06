@@ -1,0 +1,4 @@
+// Default App Group ID uses Xcode's TeamIdentifierPrefix when signing with your team.
+// For CLI builds or custom overrides, copy Config/Local.xcconfig.example to Config/Local.xcconfig (gitignored).
+APP_GROUP_ID = $(TeamIdentifierPrefix)com.yourname.maillingo
+#include? "Local.xcconfig"
